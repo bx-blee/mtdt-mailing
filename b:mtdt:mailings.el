@@ -799,7 +799,7 @@ This means multiple invockations with the same X-MailingName result in the last 
           ($funcName (b:mtdt:derive|funcName <mailingFilePath))
           )
       (when (intern-soft $funcName)
-        (unintern $funcName))
+        (unintern $funcName obarray))
 
       (b:mtdt:derive$func $funcName <mailingFilePath)
 
@@ -898,7 +898,7 @@ This means multiple invockations with the same X-MailingName result in the last 
         ($inHere (b:log|entry (b:func$entry)))
 	($funcName (b:mtdt:derive|funcName <mailingFilePath))
 	)
-      (unintern $funcName nil)
+      (unintern $funcName obarray)
 
       (message (s-lex-format "Unintern  ${$funcName} from ${<mailingFilePath}"))
       $funcName
